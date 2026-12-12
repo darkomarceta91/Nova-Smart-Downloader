@@ -1,0 +1,17 @@
+{
+	"appId": "com.nova.downloader",
+	"appName": "NOVA",
+	"webDir": "dist",
+	"android": {
+		"backgroundColor": "#050508",
+		"allowMixedContent": false,
+		"captureInput": true,
+		"webContentsDebuggingEnabled": false
+	},
+	"plugins": {
+		"SplashScreen": {
+			"backgroundColor": "#050508",
+			"launchAutoHide": true
+		}
+	}
+}

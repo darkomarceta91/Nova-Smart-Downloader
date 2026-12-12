@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --nova-canvas: #050508;
+  --nova-rail: #0a0a10;
+  --nova-rail-translucent: rgba(10, 10, 16, 0.95);
+  --nova-card: #0d0d15;
+  --nova-card-hero: #0d0d16;
+  --nova-modal: #10101a;
+  --nova-elevated: #141420;
+  --nova-elevated-alt: #161624;
+  --nova-elevated-hover: #1e1e30;
+  --nova-subtle-surface: #13131e;
+  --nova-input: #050508;
+  --nova-track: #171725;
+  --nova-switch-off: #222233;
+  --nova-hover-tint: rgba(255, 255, 255, 0.06);
+  --nova-hover-nav: rgba(255, 255, 255, 0.04);
+  --nova-border: rgba(255, 255, 255, 0.08);
+  --nova-border-subtle: rgba(255, 255, 255, 0.07);
+  --nova-border-strong: rgba(255, 255, 255, 0.12);
+  --nova-text: #ffffff;
+  --nova-text-primary: #f4f3fa;
+  --nova-text-body: #d5d3e6;
+  --nova-text-muted: #9a98b0;
+  --nova-text-secondary: #a2a0b8;
+  --nova-text-subtle: #8c8aa4;
+  --nova-text-dim: #7a7892;
+  --nova-placeholder: #66647e;
+  --nova-accent-text: #c4b5fd;
+  --nova-accent-text-strong: #ddd6fe;
+  --nova-accent-soft: rgba(124, 58, 237, 0.2);
+  --nova-accent-badge: rgba(124, 58, 237, 0.15);
+  --nova-toast-bg: #151522;
+  --nova-shadow-cta: rgba(46, 16, 101, 0.5);
+  --nova-status-text: #d5d3e6;
+}
+
+:root[data-theme="dark"][data-surface="deep-charcoal"] {
+  --nova-canvas: #09090e;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --nova-canvas: #f5f5fa;
+  --nova-rail: #ffffff;
+  --nova-rail-translucent: rgba(255, 255, 255, 0.94);
+  --nova-card: #ffffff;
+  --nova-card-hero: #ffffff;
+  --nova-modal: #ffffff;
+  --nova-elevated: #efeff7;
+  --nova-elevated-alt: #ecebf6;
+  --nova-elevated-hover: #e1dff2;
+  --nova-subtle-surface: #f2f1fa;
+  --nova-input: #f9f9fc;
+  --nova-track: #e4e2f1;
+  --nova-switch-off: #cbd5e1;
+  --nova-hover-tint: rgba(109, 40, 217, 0.08);
+  --nova-hover-nav: rgba(15, 23, 42, 0.05);
+  --nova-border: rgba(15, 23, 42, 0.1);
+  --nova-border-subtle: rgba(15, 23, 42, 0.08);
+  --nova-border-strong: rgba(15, 23, 42, 0.16);
+  --nova-text: #12111f;
+  --nova-text-primary: #12111f;
+  --nova-text-body: #2d2b42;
+  --nova-text-muted: #565370;
+  --nova-text-secondary: #484563;
+  --nova-text-subtle: #666380;
+  --nova-text-dim: #767391;
+  --nova-placeholder: #8a87a3;
+  --nova-accent-text: #6d28d9;
+  --nova-accent-text-strong: #5b21b6;
+  --nova-accent-soft: rgba(109, 40, 217, 0.12);
+  --nova-accent-badge: rgba(109, 40, 217, 0.1);
+  --nova-toast-bg: #ffffff;
+  --nova-shadow-cta: rgba(109, 40, 217, 0.22);
+  --nova-status-text: #2d2b42;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--nova-canvas);
+    color: var(--nova-text-primary);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes nova-spin-border {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nova-bar-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.nova-orbit-wrap {
+  position: relative;
+  display: flex;
+  padding: 2px;
+  border-radius: 0.875rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.nova-orbit-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -140%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(139, 92, 246, 0.25) 45deg,
+    #a855f7 95deg,
+    #e879f9 135deg,
+    #7c3aed 180deg,
+    transparent 235deg,
+    transparent 360deg
+  );
+  animation: nova-spin-border 1.4s linear infinite;
+  z-index: -1;
+}
+
+.nova-bar-indeterminate {
+  animation: nova-bar-sweep 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}

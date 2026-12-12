@@ -1,0 +1,6 @@
+{
+  "name": "NOVA — Smart Media Downloader",
+  "description": "Intelligent media link analyzer, download manager, and local media library with a dark obsidian and electric violet interface.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
